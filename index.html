@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101110">
+  <title>My-beat — la tua musica</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Libreria">
+      <a class="brand" href="#" aria-label="My-beat, home">
+        <span class="brand-mark" aria-hidden="true">♫</span>
+        <span>my-beat</span>
+      </a>
+
+      <div class="sidebar-heading">
+        <h2>La tua libreria</h2>
+        <button class="icon-button" id="create-playlist" type="button" aria-label="Crea playlist" title="Crea playlist">＋</button>
+      </div>
+
+      <nav class="playlist-nav" id="playlist-nav" aria-label="Playlist">
+        <button class="playlist-link is-selected" type="button" data-playlist="all">
+          <span class="nav-icon" aria-hidden="true">▤</span>
+          <span>Tutti i brani</span>
+          <span class="playlist-count" id="all-count">0</span>
+        </button>
+        <div id="playlist-items"></div>
+      </nav>
+
+      <div class="sidebar-note">
+        <span class="note-icon" aria-hidden="true">♫</span>
+        <p>La musica resta sul tuo dispositivo.<br>Nessun account, nessuna pubblicità.</p>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="topbar-copy">
+          <p class="eyebrow">LA TUA MUSICA, A MODO TUO</p>
+          <h1 id="page-title">Tutti i brani</h1>
+        </div>
+        <label class="upload-button" for="audio-upload">
+          <span aria-hidden="true">＋</span>
+          <span>Carica brani</span>
+        </label>
+        <input id="audio-upload" class="visually-hidden" type="file"
+          accept=".mp3,.wav,.ogg,.m4a,audio/mpeg,audio/wav,audio/ogg,audio/mp4" multiple>
+      </header>
+
+      <section class="library" aria-labelledby="track-heading">
+        <div class="section-heading">
+          <h2 id="track-heading">Brani</h2>
+          <span id="track-count" class="muted">0 brani</span>
+        </div>
+        <div class="track-header" aria-hidden="true">
+          <span>#</span><span>Titolo</span><span class="duration-heading">Durata</span><span></span>
+        </div>
+        <ol class="track-list" id="track-list" aria-label="Elenco dei brani">
+          <li class="empty-state" id="empty-state">
+            <span class="empty-art" aria-hidden="true">♫</span>
+            <h3>La tua colonna sonora inizia qui</h3>
+            <p>Carica file MP3, WAV, OGG o M4A dal tuo dispositivo.</p>
+            <label class="empty-upload" for="audio-upload">Scegli file audio</label>
+          </li>
+        </ol>
+      </section>
+    </main>
+  </div>
+
+  <footer class="player" aria-label="Riproduttore musicale">
+    <div class="now-playing">
+      <div class="cover-art" aria-hidden="true">♫</div>
+      <div class="now-playing-copy">
+        <span class="now-title" id="now-title">Nessun brano in riproduzione</span>
+        <span class="now-subtitle" id="now-subtitle">Aggiungi musica alla libreria</span>
+      </div>
+    </div>
+
+    <div class="player-center">
+      <div class="player-controls">
+        <button class="control-button secondary-control" id="shuffle-button" type="button" aria-label="Attiva riproduzione casuale" aria-pressed="false" title="Casuale">⤨</button>
+        <button class="control-button" id="previous-button" type="button" aria-label="Brano precedente" title="Precedente">|◀</button>
+        <button class="play-button" id="play-button" type="button" aria-label="Riproduci" title="Riproduci">▶</button>
+        <button class="control-button" id="next-button" type="button" aria-label="Brano successivo" title="Successivo">▶|</button>
+        <button class="control-button secondary-control" id="repeat-button" type="button" aria-label="Attiva ripetizione" aria-pressed="false" title="Ripeti">↻</button>
+      </div>
+      <div class="progress-row">
+        <span class="time-label" id="current-time">0:00</span>
+        <input class="range-input seek-input" id="seek-bar" type="range" min="0" max="1000" value="0" aria-label="Posizione nel brano" disabled>
+        <span class="time-label" id="total-time">0:00</span>
+      </div>
+    </div>
+
+    <div class="volume-control">
+      <span class="volume-icon" aria-hidden="true">♪</span>
+      <input class="range-input volume-input" id="volume" type="range" min="0" max="1" step="0.01" value="0.8" aria-label="Volume">
+    </div>
+  </footer>
+
+  <dialog class="playlist-dialog" id="add-to-playlist-dialog">
+    <form method="dialog" id="add-to-playlist-form">
+      <div class="dialog-heading">
+        <div>
+          <p class="eyebrow">LA TUA LIBRERIA</p>
+          <h2>Aggiungi alla playlist</h2>
+        </div>
+        <button class="icon-button dialog-close" value="cancel" aria-label="Chiudi">×</button>
+      </div>
+      <p class="dialog-track" id="dialog-track-title"></p>
+      <label class="dialog-label" for="playlist-select">Scegli una playlist</label>
+      <select id="playlist-select" required></select>
+      <div class="dialog-actions">
+        <button class="text-button" value="cancel">Annulla</button>
+        <button class="upload-button dialog-submit" id="confirm-add" value="default">Aggiungi</button>
+      </div>
+    </form>
+  </dialog>
+
+  <audio id="audio-player" preload="metadata"></audio>
+</body>
+</html>
